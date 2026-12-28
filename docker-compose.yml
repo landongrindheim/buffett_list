@@ -1,0 +1,26 @@
+services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_PASSWORD: postgres
+    healthcheck:
+      test: pg_isready -h localhost -U postgres
+      interval: 2s
+
+  web:
+    image: ruby:4.1
+    working_dir: /app
+    command: sh -c "bundle install && bin/rails db:prepare && bin/rails server -b 0.0.0.0"
+    environment:
+      DATABASE_URL: postgres://postgres:postgres@db:5432
+    ports:
+      - 3000:3000
+    volumes:
+      - .:/app
+      - bundle:/usr/local/bundle
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  bundle:
