@@ -3,7 +3,7 @@ services:
     name: buffett-list
     runtime: docker
     plan: free
-    branch: master
+    branch: main
     autoDeployTrigger: checksPass
     healthCheckPath: /up
     envVars:
