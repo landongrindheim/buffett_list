@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: buffett-list
+    runtime: docker
+    plan: free
+    branch: master
+    autoDeployTrigger: checksPass
+    healthCheckPath: /up
+    envVars:
+      - key: DATABASE_URL
+        sync: false
+      - key: SECRET_KEY_BASE
+        generateValue: true

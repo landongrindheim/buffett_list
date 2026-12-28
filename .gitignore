@@ -1,5 +1,5 @@
-/public/assets*
-/tmp
-.env.development*
-.env.test*
-.env
+/.bundle
+/.env*
+/config/*.key
+/log/*
+/tmp/*

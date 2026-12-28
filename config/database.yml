@@ -1,0 +1,16 @@
+default: &default
+  adapter: postgresql
+  encoding: unicode
+  connect_timeout: 3
+  max_connections: <%= ENV.fetch("RAILS_MAX_THREADS", 5) %>
+
+development:
+  <<: *default
+  database: buffett_list_development
+
+test:
+  <<: *default
+  database: buffett_list_test
+
+production:
+  <<: *default

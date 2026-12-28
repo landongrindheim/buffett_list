@@ -1,0 +1,52 @@
+require "test_helper"
+
+class StatusPageTest < ActionDispatch::IntegrationTest
+  setup { @original_commit = ENV["RENDER_GIT_COMMIT"] }
+  teardown { ENV["RENDER_GIT_COMMIT"] = @original_commit }
+
+  test "shows the commit Render deployed" do
+    ENV["RENDER_GIT_COMMIT"] = "0123abc"
+
+    get root_path
+
+    assert_select "#commit", "0123abc"
+  end
+
+  test "says the commit is unknown outside Render" do
+    ENV.delete("RENDER_GIT_COMMIT")
+
+    get root_path
+
+    assert_select "#commit", "unknown"
+  end
+end
+
+class StatusPageWithIdleDatabaseTest < ActionDispatch::IntegrationTest
+  self.use_transactional_tests = false
+
+  setup { ActiveRecord::Base.connection_pool.disconnect! }
+
+  test "connects and says the database is reachable" do
+    get root_path
+
+    assert_select "#database", "reachable"
+  end
+end
+
+class StatusPageWithoutDatabaseTest < ActionDispatch::IntegrationTest
+  self.use_transactional_tests = false
+
+  setup do
+    @working_config = ActiveRecord::Base.connection_db_config
+    ActiveRecord::Base.establish_connection(@working_config.configuration_hash.merge(port: 1))
+  end
+
+  teardown { ActiveRecord::Base.establish_connection(@working_config) }
+
+  test "still loads and says the database is unreachable" do
+    get root_path
+
+    assert_response :success
+    assert_select "#database", "unreachable"
+  end
+end
