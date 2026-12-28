@@ -19,8 +19,14 @@ class StatusPageTest < ActionDispatch::IntegrationTest
 
     assert_select "#commit", "unknown"
   end
+end
 
-  test "says the database is reachable when a query succeeds" do
+class StatusPageWithIdleDatabaseTest < ActionDispatch::IntegrationTest
+  self.use_transactional_tests = false
+
+  setup { ActiveRecord::Base.connection_pool.disconnect! }
+
+  test "connects and says the database is reachable" do
     get root_path
 
     assert_select "#database", "reachable"
