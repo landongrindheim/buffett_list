@@ -35,3 +35,13 @@ jobs:
           bundler-cache: true
       - run: bin/rails db:create
       - run: bin/rails test
+
+  image:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - run: docker build -t buffett-list .
+      - run: docker run -d --name app -p 3000:3000 -e SECRET_KEY_BASE=ci-only buffett-list
+      - run: curl --fail --silent --show-error --retry 15 --retry-delay 2 --retry-all-errors http://localhost:3000/up
+      - if: failure()
+        run: docker logs app
