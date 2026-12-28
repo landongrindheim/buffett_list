@@ -1,0 +1,6 @@
+#!/bin/sh
+# With `git commit -v`, the diff follows the scissors line. Check only the message.
+if sed '/^.* >8 -*$/,$d' "$1" | grep -qiE '^co-authored-by:.*(claude|anthropic)|^[^a-z]*generated with.*claude'; then
+  echo "Blocked: this project does not credit Claude in commits." >&2
+  exit 1
+fi
