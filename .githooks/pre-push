@@ -2,8 +2,8 @@
 # Claude Code sets CLAUDECODE in the commands it runs, so this stops the agent, not you.
 [ -n "$CLAUDECODE" ] || exit 0
 while read -r _ _ remote_ref _; do
-  if [ "$remote_ref" = "refs/heads/main" ]; then
-    echo "Blocked: agents push branches, not main." >&2
+  if [ "$remote_ref" = "refs/heads/main" ] || [ "$remote_ref" = "refs/heads/master" ]; then
+    echo "Blocked: agents push branches, not main or master." >&2
     exit 1
   fi
 done
