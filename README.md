@@ -13,5 +13,5 @@ With Docker running:
 ## Deployment
 
 Render builds the `Dockerfile` as described in `render.yaml`, and deploys
-`master` only after CI passes. `DATABASE_URL` is entered in Render and is the
+`main` only after CI passes. `DATABASE_URL` is entered in Render and is the
 connection string of Supabase's session pooler.
