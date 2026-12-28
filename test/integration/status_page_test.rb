@@ -52,7 +52,7 @@ class StatusPageWithoutDatabaseTest < ActionDispatch::IntegrationTest
 
   test "logs why the database is unreachable" do
     log = StringIO.new
-    logger = ActiveSupport::Logger.new(log)
+    logger = ActiveSupport::Logger.new(log, level: :info)
     Rails.logger.broadcast_to(logger)
 
     get root_path
