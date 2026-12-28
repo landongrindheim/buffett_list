@@ -49,4 +49,16 @@ class StatusPageWithoutDatabaseTest < ActionDispatch::IntegrationTest
     assert_response :success
     assert_select "#database", "unreachable"
   end
+
+  test "logs why the database is unreachable" do
+    log = StringIO.new
+    logger = ActiveSupport::Logger.new(log, level: :info)
+    Rails.logger.broadcast_to(logger)
+
+    get root_path
+
+    assert_match(/Database unreachable: ActiveRecord::\w+.*port 1/m, log.string)
+  ensure
+    Rails.logger.stop_broadcasting_to(logger)
+  end
 end

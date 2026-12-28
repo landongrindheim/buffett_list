@@ -9,7 +9,8 @@ class StatusController < ApplicationController
   def database_reachable?
     ActiveRecord::Base.with_connection { |connection| connection.select_value("SELECT 1") }
     true
-  rescue ActiveRecord::ActiveRecordError
+  rescue ActiveRecord::ActiveRecordError => error
+    logger.error "Database unreachable: #{error.class}: #{error.message}"
     false
   end
 end
