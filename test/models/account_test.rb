@@ -18,6 +18,22 @@ class AccountTest < ActiveSupport::TestCase
     assert_equal [ "write book", "learn Go" ], commitments_of(account)
   end
 
+  test "a list of one takes no new commitments" do
+    account = Account.create!
+    account.commit_to([ "write book" ])
+
+    assert_equal false, account.commit_to([ "learn Go" ])
+    assert_equal [ "write book" ], commitments_of(account)
+  end
+
+  test "one account's list does not stop another account from committing" do
+    Account.create!.commit_to([ "write book" ])
+    account = Account.create!
+
+    assert_equal true, account.commit_to([ "learn Go" ])
+    assert_equal [ "learn Go" ], commitments_of(account)
+  end
+
   test "the database refuses a second list for an account" do
     account = Account.create!
     List.create!(account: account)
