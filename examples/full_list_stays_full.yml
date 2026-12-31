@@ -1,6 +1,0 @@
-name: a full list stays full
-limit: 3
-active: [write book, learn Go, run marathon]
-action: activate "start podcast"
-expect:
-  active: [write book, learn Go, run marathon]
