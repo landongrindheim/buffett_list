@@ -7,7 +7,7 @@ class StatusPageTest < ActionDispatch::IntegrationTest
   test "shows the commit Render deployed" do
     ENV["RENDER_GIT_COMMIT"] = "0123abc"
 
-    get root_path
+    get "/status"
 
     assert_select "#commit", "0123abc"
   end
@@ -15,7 +15,7 @@ class StatusPageTest < ActionDispatch::IntegrationTest
   test "says the commit is unknown outside Render" do
     ENV.delete("RENDER_GIT_COMMIT")
 
-    get root_path
+    get "/status"
 
     assert_select "#commit", "unknown"
   end
@@ -23,7 +23,7 @@ class StatusPageTest < ActionDispatch::IntegrationTest
   test "shows the latest migration the database has run" do
     ActiveRecord::Base.connection_pool.schema_migration.create_version("29990101000000")
 
-    get root_path
+    get "/status"
 
     assert_select "#latest_migration", "29990101000000"
   end
@@ -35,7 +35,7 @@ class StatusPageWithIdleDatabaseTest < ActionDispatch::IntegrationTest
   setup { ActiveRecord::Base.connection_pool.disconnect! }
 
   test "connects and says the database is reachable" do
-    get root_path
+    get "/status"
 
     assert_select "#database", "reachable"
   end
@@ -52,7 +52,7 @@ class StatusPageWithoutDatabaseTest < ActionDispatch::IntegrationTest
   teardown { ActiveRecord::Base.establish_connection(@working_config) }
 
   test "still loads and says the database is unreachable" do
-    get root_path
+    get "/status"
 
     assert_response :success
     assert_select "#database", "unreachable"
@@ -64,7 +64,7 @@ class StatusPageWithoutDatabaseTest < ActionDispatch::IntegrationTest
     logger = ActiveSupport::Logger.new(log, level: :info)
     Rails.logger.broadcast_to(logger)
 
-    get root_path
+    get "/status"
 
     assert_match(/Database unreachable: ActiveRecord::\w+.*port 1/m, log.string)
   ensure

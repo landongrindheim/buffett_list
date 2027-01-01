@@ -1,0 +1,17 @@
+<h1>Your ideas</h1>
+
+<% if alert %>
+  <p role="alert"><%= alert %></p>
+<% end %>
+
+<%= form_with url: ideas_path do |form| %>
+  <%= form.label :wording, "New idea" %>
+  <%= form.text_field :wording, autofocus: true, autocomplete: "off" %>
+  <%= form.submit "Capture" %>
+<% end %>
+
+<ol id="ideas">
+  <% @ideas.each do |idea| %>
+    <li><%= idea.wording %></li>
+  <% end %>
+</ol>
