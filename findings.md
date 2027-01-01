@@ -8,3 +8,7 @@ the task in `next.md`. No security problems here; tell me in chat.
   both.
 - `commit_to` is the only guard against adding to a list. Code that calls
   `list.commitments.create!` directly can still add one.
+- After a new migration, the README's test command prints `database
+  "buffett_list_test" is being accessed by other users`, because Rails rebuilds
+  the test database while the same command has it open. The tests still run.
+  Running `db:prepare` and `test` as separate commands avoids it.
