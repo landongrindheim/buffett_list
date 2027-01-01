@@ -54,4 +54,4 @@ COPY --chown=rails:rails --from=build /rails /rails
 
 # Start the server by default, this can be overwritten at runtime
 EXPOSE 3000
-CMD ["./bin/rails", "server"]
+CMD ["sh", "-c", "./bin/rails db:migrate && exec ./bin/rails server"]
