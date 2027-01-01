@@ -1,7 +1,9 @@
 class StatusController < ApplicationController
   def show
     @commit = ENV.fetch("RENDER_GIT_COMMIT", "unknown")
-    @database_status = database_reachable? ? "reachable" : "unreachable"
+    database_reachable = database_reachable?
+    @database_status = database_reachable ? "reachable" : "unreachable"
+    @latest_migration = database_reachable ? latest_migration : "unknown"
   end
 
   private
@@ -12,5 +14,9 @@ class StatusController < ApplicationController
   rescue ActiveRecord::ActiveRecordError => error
     logger.error "Database unreachable: #{error.class}: #{error.message}"
     false
+  end
+
+  def latest_migration
+    ActiveRecord::Base.connection_pool.migration_context.current_version
   end
 end

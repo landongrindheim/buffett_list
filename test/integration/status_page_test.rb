@@ -19,6 +19,14 @@ class StatusPageTest < ActionDispatch::IntegrationTest
 
     assert_select "#commit", "unknown"
   end
+
+  test "shows the latest migration the database has run" do
+    ActiveRecord::Base.connection_pool.schema_migration.create_version("29990101000000")
+
+    get root_path
+
+    assert_select "#latest_migration", "29990101000000"
+  end
 end
 
 class StatusPageWithIdleDatabaseTest < ActionDispatch::IntegrationTest
@@ -48,6 +56,7 @@ class StatusPageWithoutDatabaseTest < ActionDispatch::IntegrationTest
 
     assert_response :success
     assert_select "#database", "unreachable"
+    assert_select "#latest_migration", "unknown"
   end
 
   test "logs why the database is unreachable" do
