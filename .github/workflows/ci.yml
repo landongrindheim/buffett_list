@@ -38,10 +38,31 @@ jobs:
 
   image:
     runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_PASSWORD: postgres
+        ports:
+          - 5432:5432
+        options: --health-cmd="pg_isready" --health-interval=10s --health-timeout=5s --health-retries=3
     steps:
       - uses: actions/checkout@v6
       - run: docker build -t buffett-list .
-      - run: docker run -d --name app -p 3000:3000 -e SECRET_KEY_BASE=ci-only buffett-list
-      - run: curl --fail --silent --show-error --retry 15 --retry-delay 2 --retry-all-errors http://localhost:3000/up
+      - name: Does not start when migrations fail
+        run: |
+          docker run -d --name without-database -e SECRET_KEY_BASE=ci-only -e DATABASE_URL=postgres://localhost:1/none buffett-list
+          test "$(timeout 30 docker wait without-database)" = 1
+          docker logs without-database 2>&1 | grep ConnectionNotEstablished
+      - name: Migrates an empty database and starts
+        run: |
+          docker run -d --name app --network host -e SECRET_KEY_BASE=ci-only -e DATABASE_URL=postgres://postgres:postgres@localhost:5432/postgres buffett-list
+          curl --fail --silent --show-error --retry 15 --retry-delay 2 --retry-all-errors http://localhost:3000/up
+          newest_migration=$(ls db/migrate | tail -1 | cut -d_ -f1)
+          curl --fail --silent --show-error -H "X-Forwarded-Proto: https" http://localhost:3000/ | grep "\"latest_migration\">$newest_migration<"
+      - name: Starts again on a migrated database
+        run: |
+          docker restart app
+          curl --fail --silent --show-error --retry 15 --retry-delay 2 --retry-all-errors http://localhost:3000/up
       - if: failure()
         run: docker logs app

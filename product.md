@@ -18,8 +18,8 @@ opens again when every commitment is done.
 - You can always capture an idea.
 - While the list is open, every idea is visible and can be sorted, edited and
   deleted.
-- A button, with a confirm dialog, commits to the top ideas together and closes
-  the list. After that, its commitments and their order are settled.
+- A button, "Lock in your commitments", with a confirm dialog, commits to the
+  top ideas together and closes the list. After that, its commitments and their order are settled.
 - You commit to up to five ideas at a time, for now. You can commit to fewer.
 - A closed list takes no new commitments, even with fewer than five.
 - While the list is closed, only its commitments are readable and actionable.

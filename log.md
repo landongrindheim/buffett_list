@@ -9,3 +9,4 @@ One row per task. This is how I judge whether working this way is worth it.
 | 2026-12-28 | Move the default branch to main | Checked locally and opened for review; deploy from main not yet seen | | | |
 | 2026-12-31 | Record the product direction | `product.md` added and answered decisions removed from `next.md`; opened for review | | | |
 | 2027-01-01 | A list takes no new commitments | Checked locally and opened for review; no page uses it and the tables are not on Supabase yet | | | |
+| 2027-01-01 | Run migrations on deploy | Checked locally and opened for review; not yet run on Render or Supabase | | | |
