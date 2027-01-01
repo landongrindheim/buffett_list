@@ -60,5 +60,9 @@ jobs:
           curl --fail --silent --show-error --retry 15 --retry-delay 2 --retry-all-errors http://localhost:3000/up
           newest_migration=$(ls db/migrate | tail -1 | cut -d_ -f1)
           curl --fail --silent --show-error -H "X-Forwarded-Proto: https" http://localhost:3000/ | grep "\"latest_migration\">$newest_migration<"
+      - name: Starts again on a migrated database
+        run: |
+          docker restart app
+          curl --fail --silent --show-error --retry 15 --retry-delay 2 --retry-all-errors http://localhost:3000/up
       - if: failure()
         run: docker logs app
