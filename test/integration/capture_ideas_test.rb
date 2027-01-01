@@ -13,7 +13,14 @@ class CaptureIdeasTest < ActionDispatch::IntegrationTest
   test "shows captured ideas, oldest first" do
     capture "write book"
     capture "learn Go"
-    Idea.find_by!(wording: "write book").touch
+
+    assert_equal [ "write book", "learn Go" ], ideas_seen_by(self)
+  end
+
+  test "shows an older idea first even when the database stored it later" do
+    capture "learn Go"
+    newer_idea = Idea.last
+    newer_idea.list.ideas.create!(id: newer_idea.id - 1, wording: "write book")
 
     assert_equal [ "write book", "learn Go" ], ideas_seen_by(self)
   end
