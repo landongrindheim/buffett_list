@@ -1,0 +1,6 @@
+name: a list takes no new commitments
+limit: 5
+commitments: [write book, learn Go, run marathon]
+action: commit to "start podcast"
+expect:
+  commitments: [write book, learn Go, run marathon]
