@@ -1,9 +1,19 @@
 require "test_helper"
 
 class CaptureIdeasTest < ActionDispatch::IntegrationTest
+  test "the home page has a box to add an idea" do
+    get "/"
+
+    assert_select "form[action='/ideas'][method=post]" do
+      assert_select "input[type=text][name=wording]"
+      assert_select "[type=submit]"
+    end
+  end
+
   test "shows captured ideas, oldest first" do
     capture "write book"
     capture "learn Go"
+    Idea.find_by!(wording: "write book").touch
 
     assert_equal [ "write book", "learn Go" ], ideas_seen_by(self)
   end
@@ -70,6 +80,7 @@ class CaptureIdeasTest < ActionDispatch::IntegrationTest
   private
     def capture(wording)
       post "/ideas", params: { wording: wording }
+      assert_redirected_to "/"
     end
 
     def ideas_seen_by(browser)
