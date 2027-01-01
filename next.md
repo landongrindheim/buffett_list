@@ -1,13 +1,15 @@
 # Next
 
 ## Now
-**A list takes no new commitments.**
+**Run migrations on deploy.** Needed before any page uses the database tables.
 
 Done when:
-- The behavior in `examples/list_takes_no_new_commitments.yml` holds.
+- Production runs pending migrations before it starts, and does not start if
+  they fail.
+- The status page shows the latest migration the database has run.
 
 ## Later, in order
-- **Run migrations on deploy.** Needed before any page uses the database tables.
+Nothing yet.
 
 ## Decisions I still owe
 Nothing yet.
