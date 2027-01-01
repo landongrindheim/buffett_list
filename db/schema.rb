@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_31_210000) do
+ActiveRecord::Schema[8.1].define(version: 2027_01_01_150000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -27,6 +27,14 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_31_210000) do
     t.index ["list_id"], name: "index_commitments_on_list_id"
   end
 
+  create_table "ideas", force: :cascade do |t|
+    t.bigint "list_id", null: false
+    t.string "wording", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["list_id"], name: "index_ideas_on_list_id"
+  end
+
   create_table "lists", force: :cascade do |t|
     t.bigint "account_id", null: false
     t.datetime "created_at", null: false
@@ -35,5 +43,6 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_31_210000) do
   end
 
   add_foreign_key "commitments", "lists"
+  add_foreign_key "ideas", "lists"
   add_foreign_key "lists", "accounts"
 end
